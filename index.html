@@ -1,0 +1,167 @@
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Atendimento</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="screen active">
+        <div class="login-container">
+            <div class="theme-toggle">
+                <button id="themeToggleLogin" class="theme-btn">🌙</button>
+            </div>
+            <h1>Sistema de Atendimento</h1>
+            <div class="profile-selector">
+                <button id="atendenteBtn" class="profile-btn">
+                    <div class="profile-icon">👤</div>
+                    <span>Atendente</span>
+                </button>
+                <button id="supervisorBtn" class="profile-btn">
+                    <div class="profile-icon">👨‍💼</div>
+                    <span>Supervisor</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- P.A Modal for Atendente -->
+    <div id="paModal" class="modal">
+        <div class="modal-content">
+            <h3>Acesso Atendente</h3>
+            <div class="form-group">
+                <label for="atendentePA">P.A:</label>
+                <input type="text" id="atendentePA" placeholder="Digite sua P.A">
+            </div>
+            <div class="modal-buttons">
+                <button id="cancelPABtn" class="cancel-btn">Cancelar</button>
+                <button id="confirmPABtn" class="confirm-btn">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Password Modal for Supervisor -->
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>Acesso Supervisor</h3>
+            <div class="form-group">
+                <label for="supervisorPassword">Senha:</label>
+                <input type="password" id="supervisorPassword" placeholder="Digite a senha">
+            </div>
+            <div class="modal-buttons">
+                <button id="cancelPasswordBtn" class="cancel-btn">Cancelar</button>
+                <button id="confirmPasswordBtn" class="confirm-btn">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Atendente Screen -->
+    <div id="atendenteScreen" class="screen">
+        <div class="header">
+            <h2>Painel do Atendente - P.A: <span id="currentPA"></span></h2>
+            <div class="header-actions">
+                <button id="themeToggleAtendente" class="theme-btn">🌙</button>
+                <button id="logoutBtn1" class="logout-btn">Sair</button>
+            </div>
+        </div>
+        
+        <div class="tabs-container">
+            <div class="tabs">
+                <button id="cadastroTab" class="tab-btn active">Cadastro</button>
+                <button id="minhasOcorrenciasTab" class="tab-btn">Minhas Ocorrências</button>
+            </div>
+        </div>
+
+        <!-- Cadastro Tab -->
+        <div id="cadastroContent" class="tab-content active">
+            <div class="form-container">
+                <form id="atendimentoForm">
+                    <div class="form-group">
+                        <label for="numeroTalao">Número do Talão:</label>
+                        <input type="text" id="numeroTalao" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="pa">P.A:</label>
+                        <input type="text" id="pa" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="natureza">Natureza:</label>
+                        <select id="natureza" required>
+                            <option value="">Selecione...</option>
+                            <option value="Reclamação">Reclamação</option>
+                            <option value="Informação">Informação</option>
+                            <option value="Sugestão">Sugestão</option>
+                            <option value="Elogio">Elogio</option>
+                            <option value="Solicitação">Solicitação</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="breveHistorico">Breve Histórico:</label>
+                        <textarea id="breveHistorico" rows="4" required></textarea>
+                    </div>
+                    <button type="submit" class="save-btn">Salvar</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Minhas Ocorrências Tab -->
+        <div id="minhasOcorrenciasContent" class="tab-content">
+            <div class="table-container">
+                <table id="minhasOcorrenciasTable">
+                    <thead>
+                        <tr>
+                            <th>Talão</th>
+                            <th>Natureza</th>
+                            <th>Histórico</th>
+                            <th>Data Cadastro</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="minhasOcorrenciasBody">
+                        <!-- Dados serão inseridos aqui -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Supervisor Screen -->
+    <div id="supervisorScreen" class="screen">
+        <div class="header">
+            <h2>Painel do Supervisor</h2>
+            <div class="header-actions">
+                <button id="themeToggleSupervisor" class="theme-btn">🌙</button>
+                <button id="logoutBtn2" class="logout-btn">Sair</button>
+            </div>
+        </div>
+        <div class="table-container">
+            <table id="atendimentosTable">
+                <thead>
+                    <tr>
+                        <th>Talão</th>
+                        <th>P.A</th>
+                        <th>Natureza</th>
+                        <th>Histórico</th>
+                        <th>Data Cadastro</th>
+                        <th>Data Abertura</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="atendimentosBody">
+                    <!-- Dados serão inseridos aqui -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+    
+    <!-- Footer with moving message -->
+    <div id="footer" class="footer">
+        <div class="footer-message">
+            Desenvolvido Setor de Tecnologia - COPOM SP. Cb PM Sales Lima, Cb PM Pivaro, Sgt PM Alan, Cap PM Jorge
+        </div>
+    </div>
+</body>
+</html>
